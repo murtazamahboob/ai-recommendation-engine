@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-recommendation-engine"
+version = "1.0.0"
+description = "Offline hybrid movie recommendation engine from scratch: biased matrix factorisation + content-based filtering, cold-start handling, MMR diversity re-ranking, explainable recommendations and a full offline evaluation harness. Pure NumPy, no API keys."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["numpy==1.26.4"]
+
+[project.scripts]
+recoengine = "recoengine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
